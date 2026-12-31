@@ -1,0 +1,8 @@
+event_id,batch_id,customer_id,customer_name,city,segment,effective_ts
+evt-1001-01,B001,1001,Avery Patel,Austin,Standard,2025-01-02 09:00:00
+evt-1002-01,B001,1002,Jordan Kim,Denver,Standard,2025-01-02 09:00:00
+evt-1003-01,B001,1003,Morgan Lee,Seattle,Premium,2025-01-02 09:00:00
+evt-1004-01,B001,1004,Riley Chen,Chicago,Standard,2025-01-02 09:00:00
+evt-1001-02,B002,1001,Avery Patel,Boston,Premium,2025-02-10 14:30:00
+evt-1003-02,B002,1003,Morgan Lee,Seattle,VIP,2025-02-12 11:15:00
+evt-1002-02,B003,1002,Jordan Kim,Portland,Premium,2025-03-05 08:45:00
