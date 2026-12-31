@@ -1,0 +1,20 @@
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets and environment files
+.env
+*.pem
+*.key
+secrets.*
+
+# Local Power BI output / cache
+*.pbix
+*.pbit
+*.abf
+
+# Generated Spark exports
+exports/
+spark-warehouse/
