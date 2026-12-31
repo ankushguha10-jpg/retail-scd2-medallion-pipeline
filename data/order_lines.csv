@@ -1,0 +1,7 @@
+order_line_id,order_id,order_ts,customer_id,product_id,product_name,category,quantity,unit_price
+ol-50001,ord-5001,2025-01-15 10:12:00,1001,p-01,Everyday Mug,Home,2,12.50
+ol-50002,ord-5001,2025-01-15 10:12:00,1002,p-02,Canvas Tote,Accessories,1,24.00
+ol-50003,ord-5002,2025-02-18 16:05:00,1001,p-03,Desk Lamp,Home,1,45.00
+ol-50004,ord-5003,2025-02-20 12:20:00,1003,p-01,Everyday Mug,Home,3,12.50
+ol-50005,ord-5004,2025-03-10 18:42:00,1002,p-04,Travel Bottle,Accessories,2,19.00
+ol-50006,ord-5004,2025-03-10 18:42:00,1004,p-03,Desk Lamp,Home,1,45.00
