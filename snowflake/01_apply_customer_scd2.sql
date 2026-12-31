@@ -1,0 +1,57 @@
+-- Run this file three times. Change B001 to B002, then B003.
+-- Each sample batch has at most one changed row per customer.
+USE WAREHOUSE RETAIL_DEMO_WH;
+USE DATABASE RETAIL_DEMO;
+USE SCHEMA CURATED;
+
+SET BATCH_ID = 'B001';
+
+-- 1. Close the current customer row when the attributes changed.
+-- Batches must be run in order. Re-running the latest batch is safe.
+UPDATE DIM_CUSTOMER d
+SET VALID_TO = s.EFFECTIVE_TS,
+    IS_CURRENT = FALSE
+FROM STG_CUSTOMER_CHANGES s
+WHERE s.BATCH_ID = $BATCH_ID
+  AND d.CUSTOMER_ID = s.CUSTOMER_ID
+  AND d.IS_CURRENT = TRUE
+  AND d.ATTRIBUTE_HASH <> SHA2(
+    CONCAT_WS('|', COALESCE(s.CUSTOMER_NAME, ''), COALESCE(s.CITY, ''), COALESCE(s.SEGMENT, '')),
+    256
+  );
+
+-- 2. Add the new customer version. Unchanged rows do not create a version.
+INSERT INTO DIM_CUSTOMER (
+  CUSTOMER_SK, SOURCE_EVENT_ID, CUSTOMER_ID, CUSTOMER_NAME, CITY, SEGMENT,
+  ATTRIBUTE_HASH, VALID_FROM, VALID_TO, IS_CURRENT
+)
+SELECT
+  SHA2(CONCAT(s.CUSTOMER_ID, '|', TO_VARCHAR(s.EFFECTIVE_TS, 'YYYY-MM-DD HH24:MI:SS')), 256),
+  s.EVENT_ID,
+  s.CUSTOMER_ID,
+  s.CUSTOMER_NAME,
+  s.CITY,
+  s.SEGMENT,
+  SHA2(CONCAT_WS('|', COALESCE(s.CUSTOMER_NAME, ''), COALESCE(s.CITY, ''), COALESCE(s.SEGMENT, '')), 256),
+  s.EFFECTIVE_TS,
+  TO_TIMESTAMP_NTZ('9999-12-31 23:59:59'),
+  TRUE
+FROM STG_CUSTOMER_CHANGES s
+WHERE s.BATCH_ID = $BATCH_ID
+  AND NOT EXISTS (
+    SELECT 1 FROM DIM_CUSTOMER old WHERE old.SOURCE_EVENT_ID = s.EVENT_ID
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM DIM_CUSTOMER current_row
+    WHERE current_row.CUSTOMER_ID = s.CUSTOMER_ID
+      AND current_row.IS_CURRENT = TRUE
+      AND current_row.ATTRIBUTE_HASH = SHA2(
+        CONCAT_WS('|', COALESCE(s.CUSTOMER_NAME, ''), COALESCE(s.CITY, ''), COALESCE(s.SEGMENT, '')),
+        256
+      )
+  );
+
+-- Check the result for this batch.
+SELECT CUSTOMER_ID, CUSTOMER_NAME, CITY, SEGMENT, VALID_FROM, VALID_TO, IS_CURRENT
+FROM DIM_CUSTOMER
+ORDER BY CUSTOMER_ID, VALID_FROM;
