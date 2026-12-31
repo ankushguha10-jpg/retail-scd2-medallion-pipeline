@@ -58,8 +58,8 @@ The demo uses a manual CSV handoff from Databricks to Snowflake so it can be fol
 
 ## Quick start
 
-1. In Databricks, create a schema such as `main.scd2_demo` and a managed volume named `project_files`.
-2. Upload both files from `data/` to `/Volumes/main/scd2_demo/project_files/`.
+1. In Databricks, use the `workspace.scd2_demo` schema and managed `project_files` volume.
+2. Upload both files from `data/` to `/Volumes/workspace/scd2_demo/project_files/`.
 3. Import `databricks/01_bronze_silver.py` as a notebook, edit the three settings at the top (`catalog`, `schema`, and `volume`), then run it.
 4. Download the generated CSV part files under the notebook's `exports/` folders. Upload them to the matching Snowflake staging tables using Snowsight.
 5. In Snowflake, run `snowflake/00_setup.sql`, then run `snowflake/01_apply_customer_scd2.sql` for `B001`, `B002`, and `B003` in order.

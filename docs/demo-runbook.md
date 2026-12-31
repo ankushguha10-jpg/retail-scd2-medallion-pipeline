@@ -3,10 +3,10 @@
 ## 1. Prepare the free workspaces
 
 1. Create or open Databricks Free Edition. This demo uses Python/Spark, Delta tables, Unity Catalog, and a volume; it does not need Azure Data Factory or an Azure storage account.
-2. In Catalog Explorer, choose the workspace catalog (often `main`), create schema `scd2_demo`, then create a managed volume named `project_files`.
+2. In Catalog Explorer, open the `workspace` catalog, `scd2_demo` schema, then the managed volume named `project_files` (these have been created in the connected workspace).
 3. Upload the files in this repository's `data/` folder to that volume. The notebook expects:
-   - `/Volumes/main/scd2_demo/project_files/customer_changes.csv`
-   - `/Volumes/main/scd2_demo/project_files/order_lines.csv`
+   - `/Volumes/workspace/scd2_demo/project_files/customer_changes.csv`
+   - `/Volumes/workspace/scd2_demo/project_files/order_lines.csv`
 4. Create a Snowflake trial account if you do not already have a Snowflake workspace. Snowflake's current free use is trial-credit based, so keep the warehouse small and shut it down after the demo.
 5. Install Power BI Desktop if you want a live report. The warehouse is small and only needs the tiny sample data.
 

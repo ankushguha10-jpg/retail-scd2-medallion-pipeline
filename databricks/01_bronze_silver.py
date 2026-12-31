@@ -7,7 +7,7 @@
 # COMMAND ----------
 
 # Change these three values if your catalog, schema, or volume has a different name.
-catalog = "main"
+catalog = "workspace"
 schema = "scd2_demo"
 volume = "project_files"
 
